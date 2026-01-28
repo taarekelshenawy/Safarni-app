@@ -7,8 +7,9 @@ import { yupResolver } from "@hookform/resolvers/yup"
 import * as yup from "yup";
 import { Signup } from "../../../Store/AuthSlice";
 import { useAppDispatch, useAppSelector } from "../../../Store/hooks";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import LoadingScreen from "../Loading Screen/LoadingScreen";
 
 
 type Inputs = {
@@ -42,7 +43,7 @@ const schema = yup.object({
 
 export default function Register() {
   const dispatch=useAppDispatch();
-  const {error}=useAppSelector((state)=>state.Auth)
+  const {error , isLoading}=useAppSelector((state)=>state.Auth)
   const navigate=useNavigate();
      const {
     register,
@@ -55,13 +56,21 @@ export default function Register() {
   const onSubmit: SubmitHandler<Inputs> = async (data) =>{
     const result = await dispatch(Signup(data));
     if(Signup.fulfilled.match(result)){
-      navigate('/otp')
+      navigate('/login')
     }else{
-      toast(error)
+      toast(error || 'Registration failed. Please try again.')
     }
     reset()
     
   } 
+
+  if (isLoading) {
+    return (
+      <>
+        <LoadingScreen />
+      </>
+    );
+  }
 
   
   return (
@@ -70,9 +79,9 @@ export default function Register() {
             <LogoImg/>
         </div>
         <main className='flex justify-between items-center h-screen'>
-             <div className='lg:w-[40%] w-full lg:block hidden bg-gray-100 rounded-3xl'>
+              <div className='lg:w-[40%] w-full lg:block hidden bg-gray-100 rounded-3xl'>
                 <img src={Signup_img} alt='Signup-img'></img>
-            </div>
+              </div>
 
               <form
                     onSubmit={handleSubmit(onSubmit)}
@@ -164,12 +173,12 @@ export default function Register() {
 
                     <div className="text-center mt-4 text-sm">
                       <span className="text-gray-600">Already have an account? </span>
-                      <a
-                        href="/login"
+                      <Link
+                        to="/login"
                         className="text-blue-700 font-semibold hover:underline"
                       >
                         Login
-                      </a>
+                      </Link>
                     </div>
               </form>
 
