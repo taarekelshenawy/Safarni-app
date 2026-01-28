@@ -8,6 +8,10 @@ import OTP from './Components/Otp/Otp';
 import { Provider } from 'react-redux';
 import store from '../Store/store';
 import Home from './Components/Home/Home';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import Login from './Components/Login/Login';
+import ForgetPassword from './Components/Forget Password/ForgetPassword';
+
 
 function App() {
 
@@ -25,6 +29,15 @@ const router = createBrowserRouter([
         element: <Register/>,
       },
       {
+        path:"/login",
+        element: <Login/>,
+      },
+      {
+        path:"/forget-password",
+        element: <ForgetPassword/>,
+      }
+      ,
+      {
         path:"/otp",
         element: <OTP/>,
       },
@@ -38,13 +51,17 @@ const router = createBrowserRouter([
 
 ])
 
+  const queryClient = new QueryClient();
 
   return (
     <>
-    <Provider store={store}>
- <ToastContainer/>
-    <RouterProvider router={router}/>
-    </Provider>
+
+    <QueryClientProvider client={queryClient}>
+      <Provider store={store}>
+        <ToastContainer/>
+      <RouterProvider router={router}/>
+      </Provider>
+    </QueryClientProvider>
    
  
     </>
